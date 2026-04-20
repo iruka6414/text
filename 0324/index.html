@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>行事曆月曆</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>我的行事曆</h1>
+        <p>點擊日期查看、新增、編輯與刪除行程</p>
+      </header>
+
+      <section class="calendar-panel card">
+        <div class="calendar-toolbar">
+          <button id="prevMonthBtn" class="btn btn-secondary" type="button">上個月</button>
+          <h2 id="monthLabel" class="month-label">2026 年 3 月</h2>
+          <button id="nextMonthBtn" class="btn btn-secondary" type="button">下個月</button>
+        </div>
+
+        <div class="weekday-row">
+          <span class="weekend">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="weekend">六</span>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid" aria-label="月曆"></div>
+      </section>
+
+      <aside class="detail-panel card">
+        <div class="detail-header">
+          <h3 id="selectedDateLabel">請選擇日期</h3>
+          <button id="addEventBtn" class="btn btn-primary" type="button" disabled>新增行程</button>
+        </div>
+
+        <div id="eventList" class="event-list empty">
+          <p>尚未選擇日期</p>
+        </div>
+      </aside>
+    </main>
+
+    <div id="eventModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 id="modalTitle">新增行程</h4>
+          <button id="closeModalBtn" class="icon-btn" type="button" aria-label="關閉">✕</button>
+        </div>
+
+        <form id="eventForm" class="event-form">
+          <input id="eventIdInput" type="hidden" />
+          <label>
+            標題
+            <input id="titleInput" type="text" required maxlength="60" placeholder="例：專案會議" />
+          </label>
+          <label>
+            開始時間
+            <input id="startTimeInput" type="time" required />
+          </label>
+          <label>
+            結束時間
+            <input id="endTimeInput" type="time" required />
+          </label>
+          <label>
+            地點
+            <input id="locationInput" type="text" maxlength="80" placeholder="例：會議室 A" />
+          </label>
+          <label>
+            備註
+            <textarea id="noteInput" rows="3" maxlength="200" placeholder="補充資訊"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">儲存</button>
+            <button id="cancelFormBtn" class="btn btn-secondary" type="button">取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
